@@ -20,6 +20,7 @@ $boost,site=gohuskies.com
 $boost,site=healthdata.org
 $boost,site=henryart.org
 $boost,site=iths.org
+$boost,site=map.uw.edu
 $boost,site=meanycenter.org
 $boost,site=nwcphp.org
 $boost,site=possiblewa.org
@@ -56,6 +57,9 @@ $boost,site=waspacegrant.org
 
 ! Discards the parent directory "www.collaborationcore.uw.edu/building/meeting-rooms/"
 /building/meeting-rooms/$discard,site=www.collaborationcore.uw.edu
+
+! Discards the old campus map site "www.washington.edu/maps/" in favor of map.uw.edu
+/maps/$discard,site=washington.edu
 
 
 ! Specific Subdomain Exclusions (e.g., dropping shop.gohuskies.com but keeping gohuskies.com)
