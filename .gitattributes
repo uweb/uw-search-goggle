@@ -1,0 +1,6 @@
+# Default: normalize text → LF everywhere
+* text=auto eol=lf
+
+# Explicit text types
+*.md   text eol=lf
+*.goggle text eol=lf

@@ -1,0 +1,91 @@
+! name: UW Custom Site Search
+! description: Filters returned results to UW sites, built based on GPSE annotations XML file.
+! public: false
+! author: UW UMAC
+
+! Generic discard rule to filter results to 'boosted' domains
+! ==========================================
+! 1. GLOBAL DISCARD (Encloses the Engine)
+! ==========================================
+! Drops the entire web index so only explicitly matched sites below can surface.
+$discard
+
+! ==========================================
+! 2. INCLUSIONS (Allowed Ecosystems)
+! ==========================================
+! Wildcard subdomains (*.domain.com) map to the root domain pattern in Brave (from GPSE includes).
+$boost,site=burkemuseum.org
+$boost,site=gixnetwork.org
+$boost,site=gohuskies.com
+$boost,site=healthdata.org
+$boost,site=henryart.org
+$boost,site=iths.org
+$boost,site=meanycenter.org
+$boost,site=nwcphp.org
+$boost,site=possiblewa.org
+$boost,site=simpsoncenter.org
+$boost,site=uw.edu
+$boost,site=uwb.edu
+$boost,site=uwfoundationboard.org
+$boost,site=uwmedicine.org
+$boost,site=uwsurgery.org
+$boost,site=washington.edu
+$boost,site=washington.planmygift.org
+$boost,site=waspacegrant.org
+
+! ==========================================
+! 3. EXCLUSIONS (Blocked Domains and Paths)
+! ==========================================
+! These rules match specific subfolders or subdomains and drop them from the allowed root domains above.
+
+! Specific Subfolders and File Exclusions
+! Discards "registrar.washington.edu/staffandfaculty/change-of-major"
+/staffandfaculty/change-of-major/$discard,site=registrar.washington.edu
+
+! Discards "depts.washington.edu/research/funding/limited-submissions"
+/research/funding/limited-submissions/$discard,site=depts.washington.edu
+
+! Discards the specific Boyce Scholarship PDF on depts.washington.edu
+/scholarq/pdfs/Boyce%20Scholarship%20Application%20%202021-22.pdf/$discard,site=depts.washington.edu
+
+! Discards "magazine.washington.edu/rest-in-peace-dubs-i"
+/rest-in-peace-dubs-i/$discard,site=magazine.washington.edu
+
+! Discards "www.collaborationcore.uw.edu/building/meeting-rooms/meeting-room-scheduling-request/"
+/building/meeting-rooms/meeting-room-scheduling-request/$discard,site=www.collaborationcore.uw.edu
+
+! Discards the parent directory "www.collaborationcore.uw.edu/building/meeting-rooms/"
+/building/meeting-rooms/$discard,site=www.collaborationcore.uw.edu
+
+
+! Specific Subdomain Exclusions (e.g., dropping shop.gohuskies.com but keeping gohuskies.com)
+$discard,site=cac.washington.edu
+$discard,site=canvas.uw.edu
+$discard,site=canvas.washington.edu
+$discard,site=cms.uw.edu
+$discard,site=cms.washington.edu
+$discard,site=cmsdev.u.washington.edu
+$discard,site=cmsdev.uw.edu
+$discard,site=cmsdev.washington.edu
+$discard,site=engage.uw.edu
+$discard,site=engage.washington.edu
+$discard,site=faculty.uw.edu
+$discard,site=faculty.washington.edu
+$discard,site=mailman12.u.washington.edu
+$discard,site=mailman13.u.washington.edu
+$discard,site=ovid.u.washington.edu
+$discard,site=shop.gohuskies.com
+$discard,site=staff.uw.edu
+$discard,site=staff.washington.edu
+$discard,site=students.uw.edu
+$discard,site=students.washington.edu
+$discard,site=we.discover.uw.edu
+$discard,site=www1.cac.washington.edu
+$discard,site=www11.s.washington.edu
+$discard,site=www12.s.washington.edu
+$discard,site=www13.s.washington.edu
+$discard,site=www14.s.washington.edu
+$discard,site=www2.cac.washington.edu
+$discard,site=www3.cac.washington.edu
+$discard,site=www4.cac.washington.edu
+$discard,site=www7.s.washington.edu
